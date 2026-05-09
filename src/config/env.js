@@ -40,5 +40,9 @@ export function readEnv() {
     smtpFrom: process.env.SMTP_FROM,
     googleClientId: process.env.GOOGLE_CLIENT_ID,
     enableAuthMetrics: (process.env.ENABLE_AUTH_METRICS ?? "true").toLowerCase() === "true",
+    // Gemini / embeddings
+    geminiApiKey: process.env.GEMINI_API_KEY,
+    geminiEmbedUrl: process.env.GEMINI_EMBED_URL,
+    geminiEmbedDim: process.env.GEMINI_EMBED_DIM ? Number.parseInt(process.env.GEMINI_EMBED_DIM, 10) : 1536,
   };
 }
