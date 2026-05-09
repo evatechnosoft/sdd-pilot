@@ -58,7 +58,7 @@ All agent output MUST be concise and outcome-oriented. This principle supersedes
 
 ## Development Workflow
 
-- **Branching**: Feature branches from `main`; keep work in small commits; avoid rewriting published history
+- **Branching**: Feature/fix work MUST happen on `dev`; once approved, merge to `test`; if it is working and release-ready, promote to `prod`; keep work in small commits and avoid rewriting published history
 - **Commit Convention**: Conventional Commits
 - **CI Requirements**: `node --test` must pass, migration validation must pass, drift validation scripts must stay green, and security-sensitive changes require audit/log coverage
 
