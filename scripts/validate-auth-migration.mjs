@@ -4,7 +4,9 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 
 const migrationPath = path.resolve("migrations", "0001_create_auth_tables.sql");
+const downMigrationPath = path.resolve("migrations", "0001_create_auth_tables.down.sql");
 const sql = await readFile(migrationPath, "utf8");
+const downSql = await readFile(downMigrationPath, "utf8");
 
 const checks = [
   ["transaction wrapper", /BEGIN TRANSACTION;[\s\S]*COMMIT;/i],
@@ -21,7 +23,18 @@ const checks = [
   ["seed roles", /INSERT INTO roles \(name\) VALUES \('tenant_admin'\), \('member'\)/i],
 ];
 
-const failures = checks.filter(([, pattern]) => !pattern.test(sql)).map(([name]) => name);
+const rollbackChecks = [
+  ["down transaction wrapper", /BEGIN TRANSACTION;[\s\S]*COMMIT;/i],
+  ["drop users", /DROP TABLE IF EXISTS users/i],
+  ["drop refresh_tokens", /DROP TABLE IF EXISTS refresh_tokens/i],
+  ["drop password_reset_tokens", /DROP TABLE IF EXISTS password_reset_tokens/i],
+  ["drop audit_logs", /DROP TABLE IF EXISTS audit_logs/i],
+];
+
+const failures = [
+  ...checks.filter(([, pattern]) => !pattern.test(sql)).map(([name]) => name),
+  ...rollbackChecks.filter(([, pattern]) => !pattern.test(downSql)).map(([name]) => name),
+];
 
 if (failures.length > 0) {
   console.error("Migration validation failed:");
