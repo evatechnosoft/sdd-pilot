@@ -4,19 +4,19 @@
 
 ## Product Document
 
-**Path**: 
+**Path**: specs/prd.md
 
 ## Technical Context Document
 
-**Path**: 
+**Path**: specs/sad.md
 
 ## Deployment & Operations Document
 
-**Path**: 
+**Path**: specs/dod.md
 
 ## Project Plan
 
-**Path**: 
+**Path**: specs/project-plan.md
 
 ## Checklist Settings
 
@@ -41,5 +41,5 @@
 
 <!-- Managed by /sddp-init. QC reads this section — do not edit manually. -->
 
-**Coverage Target**: 
-**Required Categories**: 
+**Coverage Target**: 85
+**Required Categories**: linting, static analysis, security scanning, coverage

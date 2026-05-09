@@ -1,23 +1,27 @@
 <!-- template-version: 2 -->
-# [PROJECT_NAME] Project Instructions
+# SDD Pilot Project Instructions
 
 ## Core Principles
 
 <!-- 3–7 non-negotiable principles. Each: succinct name, MUST/SHOULD rule, rationale. Add or remove ### blocks as needed. -->
 
-### I. [PRINCIPLE_NAME]
+### I. Security-First Delivery
 
-[PRINCIPLE_RULE] — [PRINCIPLE_RATIONALE]
+All authentication, token, and credential handling MUST follow secure-by-default practices (hashed tokens, strong password hashing, explicit expiry, least-privilege access) — these controls reduce account takeover and lateral movement risk.
 
-### II. [PRINCIPLE_NAME]
+### II. Test-Driven Changes
 
-[PRINCIPLE_RULE] — [PRINCIPLE_RATIONALE]
+Auth and security-sensitive changes MUST ship with unit and integration tests before merge — this enforces behavioral correctness and prevents regression in critical flows.
 
-### III. [PRINCIPLE_NAME]
+### III. Migration Safety
 
-[PRINCIPLE_RULE] — [PRINCIPLE_RATIONALE]
+Database schema changes SHOULD be reversible and MUST include validation checks — reversible migrations lower production rollback risk and improve operational safety.
 
-### IV. Agent Output Style
+### IV. Incremental Verifiability
+
+Changes MUST be small, scoped, and independently verifiable through local checks and CI-compatible commands — this improves traceability and speeds up issue isolation.
+
+### V. Agent Output Style
 
 All agent output MUST be concise and outcome-oriented. This principle supersedes any verbose defaults.
 
@@ -32,31 +36,31 @@ All agent output MUST be concise and outcome-oriented. This principle supersedes
 
 <!-- Downstream phases (Plan, QC, Autopilot) read this section as the authoritative tech-stack reference. -->
 
-- **Language/Runtime**: [e.g., TypeScript 5.x / Node 22, Python 3.12, Rust 1.78, Go 1.22]
-- **Frameworks**: [e.g., Next.js 15, Django 5, Actix-web]
-- **Storage**: [e.g., PostgreSQL 16, Redis 7, SQLite — or "none"]
-- **Infrastructure**: [e.g., Docker, AWS ECS, Vercel, bare metal — or "local only"]
+- **Language/Runtime**: JavaScript (ESM) / Node.js 20.x
+- **Frameworks**: Express 5 for HTTP API, node:test for tests
+- **Storage**: PostgreSQL 16 (auth tables in SQL migrations)
+- **Infrastructure**: Local-first development, GitHub Actions CI, SMTP provider for password-reset mail delivery
 
 ## Testing & Quality Policy
 
 <!-- QC extracts enforcement rules from this section. Use the keywords below so automated checks activate correctly. -->
 <!-- Keywords recognised by QC: lint, static analysis, code quality, coverage, security, vulnerability, OWASP, WCAG, accessibility, benchmark, performance -->
 
-- **Coverage Target**: [e.g., 80% | 100% | none — omit to skip coverage enforcement]
-- **Required QC Categories**: [e.g., linting, security scanning, accessibility — omit categories you do not require]
-- **Test Strategy**: [e.g., Unit + integration; E2E for critical paths; TDD mandatory]
-- **Linting / Formatting**: [e.g., ESLint + Prettier strict, Clippy, Ruff — or "none"]
+- **Coverage Target**: 85%
+- **Required QC Categories**: linting, static analysis, security scanning, coverage
+- **Test Strategy**: TDD mandatory for auth/security code; unit + integration tests for register/login/refresh/reset/revoke; regression tests required for bug fixes
+- **Linting / Formatting**: ESLint (recommended), SQL review for migration safety, strict runtime checks in CI
 
 ## Source Code Layout
 
-- **Policy**: [ENFORCE_SRC_ROOT | PRESERVE_EXISTING_LAYOUT]
-- **Convention**: [e.g., Source code under /src; tests co-located in __tests__/; config at repo root]
+- **Policy**: PRESERVE_EXISTING_LAYOUT
+- **Convention**: Auth implementation under `src/auth/`; shared config under `src/config/`; tests under `tests/`; migrations under `migrations/`; governance/spec artifacts remain under `specs/` and repo root
 
 ## Development Workflow
 
-- **Branching**: [e.g., Feature branches from main, squash merge]
-- **Commit Convention**: [e.g., Conventional Commits, free-form]
-- **CI Requirements**: [e.g., All tests pass, lint clean, no type errors before merge]
+- **Branching**: Feature branches from `main`; keep work in small commits; avoid rewriting published history
+- **Commit Convention**: Conventional Commits
+- **CI Requirements**: `node --test` must pass, migration validation must pass, drift validation scripts must stay green, and security-sensitive changes require audit/log coverage
 
 <!-- Optional: add additional sections below (Security Requirements, Performance Standards, Compliance, etc.) -->
 
@@ -67,6 +71,8 @@ All agent output MUST be concise and outcome-oriented. This principle supersedes
 - All implementations MUST pass the Instructions Check gate during planning.
 - Complexity beyond these principles MUST be justified and documented.
 
-[GOVERNANCE_ADDITIONAL_RULES]
+- Governance amendments MUST include a changelog entry and semantic version bump rationale.
+- Secrets MUST NOT be committed; `.env.example` is contract-only and uses placeholder values.
+- Any deviation from these instructions is CRITICAL and must be corrected before release.
 
-**Version**: [INSTRUCTIONS_VERSION] | **Last Amended**: [LAST_AMENDED_DATE]
+**Version**: 1.0.0 | **Last Amended**: 2026-05-09
