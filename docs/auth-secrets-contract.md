@@ -29,6 +29,7 @@ This document defines runtime configuration for the auth feature.
 
 - `GOOGLE_CLIENT_ID`: Enables Google OAuth token verification when set.
 - `ENABLE_AUTH_METRICS`: Enables auth metrics endpoint and counters.
+- `ADMIN_API_KEY`: Protects admin revoke endpoint when set.
 
 ## Secret Management Rules
 
