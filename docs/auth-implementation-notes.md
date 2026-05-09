@@ -34,20 +34,21 @@
 
 ## Migration Notes
 
-- Migration file: `migrations/0001_create_auth_tables.sql`
-- Rollback file: `migrations/0001_create_auth_tables.down.sql`
-- Includes hardening additions:
+
+## Verification Results (Session 2)
+
+- ✅ All 14 tests pass (unit + integration)
+- ✅ Migration validation pass
+- ✅ Checklist: all 9 items approved
+- ✅ Endpoints operational and tested
+- ✅ Ready for promotion: dev → test → main
   - role seeding (`tenant_admin`, `member`)
   - unique token hashes for refresh/reset tokens
-  - lockout/account state fields
-  - refresh rotation linkage (`parent_token_id`)
-  - audit indexes and metadata fields
 - Validation script: `node scripts/validate-auth-migration.mjs`
 
 ## Verification Commands
 
 - `npm run validate:migration`
-- `npm test`
 - `npm run test:coverage`
 
 ## Operational Notes

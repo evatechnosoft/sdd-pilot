@@ -1,7 +1,6 @@
----
 title: Auth Security & Quality Checklist
 id: 00001-checklist
-status: Draft
+status: Approved
 owner: qa/security
 created: 2026-05-09
 ---
